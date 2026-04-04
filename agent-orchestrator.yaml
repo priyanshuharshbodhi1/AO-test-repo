@@ -1,0 +1,52 @@
+port: 3003
+defaults:
+  runtime: tmux
+  agent: opencode
+  workspace: worktree
+  agentConfig:
+    model: groq/llama-3.3-70b-versatile
+  notifiers:
+    - desktop
+    - discord
+    - openclaw
+notifiers:
+  discord:
+    plugin: discord
+    webhookUrl: "https://discord.com/api/webhooks/1488872258176028672/IEhVRB-QwE-5zcxTkF2qM0QrEJlDp-KUhS6Mg0GV5xLlXd7M7N7q5f_ON5Ha-wSy5JTE"
+  openclaw:
+    plugin: openclaw
+    url: http://127.0.0.1:18789/hooks/agent
+    token: ${OPENCLAW_HOOKS_TOKEN}
+    retries: 3
+    retryDelayMs: 1000
+    wakeMode: now
+notificationRouting:
+  urgent:
+    - desktop
+    - discord
+    - openclaw
+  action:
+    - desktop
+    - discord
+    - openclaw
+  warning:
+    - desktop
+    - discord
+    - openclaw
+  info:
+    - desktop
+    - discord
+    - openclaw
+projects:
+  AO-test-repo:
+    name: AO-test-repo
+    sessionPrefix: aot
+    repo: priyanshuharshbodhi1/AO-test-repo
+    path: /home/priyanshu/repos/AO-test-repo
+    defaultBranch: main
+    agentRules: >-
+      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
+
+      Write clear commit messages that explain WHY, not just WHAT.
+
+      Always run tests before pushing if a test suite exists.
